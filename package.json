@@ -1,0 +1,34 @@
+{
+  "name": "daylight-es365",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "electron:dev:gamer": "concurrently \"NODE_ENV=development electron electron-gamer/main.js\" \"vite\"",
+    "electron:dev:miner": "concurrently \"NODE_ENV=development electron electron-miner/main.js\" \"vite\"",
+    "electron:build:gamer": "npm run build && electron-builder --config electron-builder-gamer.json",
+    "electron:build:miner": "npm run build && electron-builder --config electron-builder-miner.json",
+    "electron:build:all": "npm run build && npm run electron:build:gamer && npm run electron:build:miner"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.39.7",
+    "@vitejs/plugin-react": "^4.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.22.0",
+    "typescript": "^5.4.2",
+    "vite": "^5.2.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.0",
+    "concurrently": "^9.2.1",
+    "electron": "^40.4.1",
+    "electron-builder": "^26.7.0",
+    "wait-on": "^9.0.4"
+  }
+}
